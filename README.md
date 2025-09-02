@@ -63,12 +63,12 @@ A collection of automated installation scripts for quickly deploying proxy serve
 
 For SOCKS5 proxy with Dante:
 ```bash
-wget -qO- https://raw.githubusercontent.com/YOUR_USERNAME/1clickproxy/main/scripts/socks5/socks5-dante.sh | sudo bash
+wget -qO- https://raw.githubusercontent.com/capit0l/1clickproxy/main/scripts/socks5/socks5-dante.sh | sudo bash
 ```
 
 Or clone and run locally:
 ```bash
-git clone https://github.com/YOUR_USERNAME/1clickproxy.git
+git clone https://github.com/capit0l/1clickproxy.git
 cd 1clickproxy
 sudo bash scripts/socks5/socks5-dante.sh
 ```
@@ -78,7 +78,7 @@ sudo bash scripts/socks5/socks5-dante.sh
 ### Method 1: Direct Download
 ```bash
 # Download specific script
-wget https://raw.githubusercontent.com/YOUR_USERNAME/1clickproxy/main/scripts/socks5/socks5-dante.sh
+wget https://raw.githubusercontent.com/capit0l/1clickproxy/main/scripts/socks5/socks5-dante.sh
 
 # Make executable
 chmod +x socks5-dante.sh
@@ -90,7 +90,7 @@ sudo ./socks5-dante.sh
 ### Method 2: Git Clone
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/1clickproxy.git
+git clone https://github.com/capit0l/1clickproxy.git
 
 # Navigate to the directory
 cd 1clickproxy
@@ -171,8 +171,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ### Get Help
 - 📧 **Email**: your-email@example.com
-- 💬 **Issues**: [GitHub Issues](https://github.com/YOUR_USERNAME/1clickproxy/issues)
-- 📖 **Wiki**: [GitHub Wiki](https://github.com/YOUR_USERNAME/1clickproxy/wiki)
+- 💬 **Issues**: [GitHub Issues](https://github.com/capit0l/1clickproxy/issues)
+- 📖 **Wiki**: [GitHub Wiki](https://github.com/capit0l/1clickproxy/wiki)
 
 ## ⭐ Star History
 
