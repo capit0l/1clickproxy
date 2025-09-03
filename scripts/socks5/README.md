@@ -26,7 +26,7 @@ sudo bash socks5-dante.sh
 - Password: Auto-generated (displayed after installation)
 
 **Requirements:**
-- Ubuntu 20.04+ / Debian 10+ / CentOS 8+
+- Ubuntu 20.04+ / Debian 10-13+ / CentOS 8+
 - Root or sudo access
 - Open the randomly assigned port (displayed after installation)
 

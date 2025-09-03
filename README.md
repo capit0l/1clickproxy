@@ -45,7 +45,7 @@ A collection of automated installation scripts for quickly deploying proxy serve
 ## 📋 Requirements
 
 ### System Requirements
-- **OS**: Ubuntu 20.04+ / Debian 10+ / CentOS 8+
+- **OS**: Ubuntu 20.04+ / Debian 10-13+ / CentOS 8+
 - **RAM**: Minimum 512MB (1GB recommended)
 - **CPU**: 1 vCPU minimum
 - **Network**: Public IP address

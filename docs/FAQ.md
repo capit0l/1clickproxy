@@ -7,8 +7,8 @@
 
 ### Which operating systems are supported?
 We officially support:
-- Ubuntu 20.04 and newer
-- Debian 10 and newer
+- Ubuntu 20.04, 22.04, 23.x, 24.04 LTS
+- Debian 10 (Buster), 11 (Bullseye), 12 (Bookworm), 13 (Trixie)
 - CentOS 8 and newer
 - RHEL 8 and newer
 - Rocky Linux 8 and newer

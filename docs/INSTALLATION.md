@@ -5,7 +5,7 @@
 Before installing any proxy script, ensure your system meets these requirements:
 
 ### System Requirements
-- **Operating System**: Ubuntu 20.04+, Debian 10+, or CentOS 8+
+- **Operating System**: Ubuntu 20.04+, Debian 10-13+, or CentOS 8+
 - **Architecture**: x86_64 or ARM64
 - **Memory**: Minimum 512MB RAM (1GB recommended)
 - **Storage**: At least 1GB free space
