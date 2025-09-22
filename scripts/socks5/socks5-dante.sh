@@ -45,10 +45,10 @@ USERNAME=$(openssl rand -hex 4)
 # Generate a random password (16 characters)
 PASSWORD=$(openssl rand -base64 12)
 
-# Get server's public IP address
-print_msg "$YELLOW" "Detecting server's public IP address..."
-PUBLIC_IP=$(curl -s ifconfig.me || curl -s ipinfo.io/ip || curl -s icanhazip.com || echo "unknown")
-print_msg "$GREEN" "✅ Public IP: $PUBLIC_IP"
+# Get server's public IPv4 address (force IPv4 to avoid IPv6 on Hetzner)
+print_msg "$YELLOW" "Detecting server's public IPv4 address..."
+PUBLIC_IP=$(curl -4 -s ifconfig.me 2>/dev/null || curl -4 -s ipinfo.io/ip 2>/dev/null || curl -4 -s icanhazip.com 2>/dev/null || curl -4 -s checkip.amazonaws.com 2>/dev/null || echo "unknown")
+print_msg "$GREEN" "✅ Public IPv4: $PUBLIC_IP"
 
 # Detect the correct network interface
 print_msg "$YELLOW" "Detecting network interface..."
@@ -92,13 +92,19 @@ if command -v iptables &> /dev/null; then
     fi
 fi
 
-# Configure dante server
-print_msg "$YELLOW" "Configuring dante server..."
+# Disable IPv6 for better compatibility on Hetzner and other VPS providers
+print_msg "$YELLOW" "Disabling IPv6 for proxy stability..."
+echo 'net.ipv6.conf.all.disable_ipv6 = 1' >> /etc/sysctl.conf
+echo 'net.ipv6.conf.default.disable_ipv6 = 1' >> /etc/sysctl.conf
+sysctl -p &>/dev/null || true
+
+# Configure dante server (IPv4 only)
+print_msg "$YELLOW" "Configuring dante server for IPv4..."
 cat > /etc/danted.conf << EOF
 logoutput: /var/log/danted.log
-# Internal address to listen on
+# Internal address to listen on (IPv4 only)
 internal: 0.0.0.0 port = $PORT
-# External interface for outgoing connections
+# External interface for outgoing connections (IPv4 only)  
 external: $INTERFACE
 # Authentication method (username/password)
 socksmethod: username
@@ -106,12 +112,12 @@ socksmethod: username
 user.privileged: root
 user.notprivileged: nobody
 user.unprivileged: nobody
-# Client access control
+# Client access control (IPv4 only)
 client pass {
     from: 0.0.0.0/0 to: 0.0.0.0/0
     log: connect disconnect error
 }
-# SOCKS command rules
+# SOCKS command rules (IPv4 only)
 socks pass {
     from: 0.0.0.0/0 to: 0.0.0.0/0
     command: bind connect udpassociate
@@ -190,8 +196,8 @@ echo ""
 print_msg "$YELLOW" "SOCKS5 URL:"
 echo "socks5://$USERNAME:$PASSWORD@$PUBLIC_IP:$PORT"
 echo ""
-print_msg "$YELLOW" "cURL test command:"
-echo "curl -x socks5://$USERNAME:$PASSWORD@$PUBLIC_IP:$PORT https://ipinfo.io"
+print_msg "$YELLOW" "cURL test command (IPv4):"
+echo "curl -4 -x socks5://$USERNAME:$PASSWORD@$PUBLIC_IP:$PORT https://ipinfo.io"
 echo ""
 print_msg "$GREEN" "======================================"
 print_msg "$RED" "⚠️  IMPORTANT: Save these credentials NOW!"
